@@ -31,6 +31,15 @@ class UserMessageMetadata(UncheckedBaseModel):
     sender's phone number for an SMS).
     """
 
+    keypad_entry: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="keypadEntry"),
+        pydantic.Field(
+            alias="keypadEntry",
+            description="Marks a completed keypad entry (`User's Keypad Entry: <digits>`) when\n`keypadInputPlan.triggerResponseEnabled` is `false`. Tagged entries stay\nseparate in transcripts and in OpenAI-format message history. Anthropic,\nGoogle, Mistral, and Perplexity use a newline between the entry and adjacent\nspeech when they share a turn. Workflow conversation nodes and smart\nendpointing use the latest speech without the tagged entry.",
+        ),
+    ] = None
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
